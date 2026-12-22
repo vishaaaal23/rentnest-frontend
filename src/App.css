@@ -23,3 +23,69 @@ button {
   border-radius: 8px;
   cursor: pointer;
 }
+
+.logo {
+  color: blue;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  color: #2563eb;
+  font-size: 26px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+}
+
+.login-btn,
+.home button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.home {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.home h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.home p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px;
+  background-color: #f3f4f6;
+}
