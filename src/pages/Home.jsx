@@ -1,7 +1,38 @@
 
+import { useEffect, useState } from 'react';
 import PropertyCard from '../components/PropertyCard';
 
 function Home() {
+
+  const [properties, setProperties] = useState([]);
+
+  useEffect(() => {
+
+    const dummyProperties = [
+      {
+        id: 1,
+        name: '2 BHK Apartment',
+        location: 'Electronic City, Bangalore',
+        price: 18000
+      },
+      {
+        id: 2,
+        name: '1 BHK Apartment',
+        location: 'Whitefield, Bangalore',
+        price: 12000
+      },
+      {
+        id: 3,
+        name: '3 BHK Apartment',
+        location: 'Sarjapur, Bangalore',
+        price: 25000
+      }
+    ];
+
+    setProperties(dummyProperties);
+
+  }, []);
+
   return (
     <div className="home">
 
@@ -11,23 +42,14 @@ function Home() {
 
       <div className="property-list">
 
-        <PropertyCard
-          name="2 BHK Apartment"
-          location="Electronic City, Bangalore"
-          price="18000"
-        />
-
-        <PropertyCard
-          name="1 BHK Apartment"
-          location="Whitefield, Bangalore"
-          price="12000"
-        />
-
-        <PropertyCard
-          name="3 BHK Apartment"
-          location="Sarjapur, Bangalore"
-          price="25000"
-        />
+        {properties.map((property) => (
+          <PropertyCard
+            key={property.id}
+            name={property.name}
+            location={property.location}
+            price={property.price}
+          />
+        ))}
 
       </div>
 
