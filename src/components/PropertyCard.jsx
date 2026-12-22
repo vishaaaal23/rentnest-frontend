@@ -1,15 +1,26 @@
 
-function PropertyCard(props) {
+import { useState } from 'react';
+
+function PropertyCard({ name, location, price }) {
+
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  function handleFavorite() {
+    setIsFavorite(!isFavorite);
+  }
+
   return (
     <div className="property-card">
 
-      <h2>{props.name}</h2>
+      <h2>{name}</h2>
 
-      <p>{props.location}</p>
+      <p>{location}</p>
 
-      <h3>₹{props.price}/month</h3>
+      <h3>₹{price}/month</h3>
 
-      <button>View Details</button>
+      <button onClick={handleFavorite}>
+        {isFavorite ? '❤️ Remove Favorite' : '🤍 Add Favorite'}
+      </button>
 
     </div>
   );
