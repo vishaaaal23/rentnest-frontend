@@ -120,3 +120,40 @@ button {
   color: #2563eb;
   margin-bottom: 20px;
 }
+
+
+.login-container {
+  width: 350px;
+  margin: 60px auto;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.login-container label {
+  display: block;
+  text-align: left;
+}
+
+.login-container button {
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
