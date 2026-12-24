@@ -1,16 +1,33 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 function Login() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('TENANT');
+
+  const { login } = useAuth();
+
+  const navigate = useNavigate();
 
   function handleLogin(e) {
     e.preventDefault();
 
-    console.log('Email:', email);
-    console.log('Password:', password);
+    if (!email || !password) {
+      return;
+    }
+
+    // Demo login only - no backend verification
+    login(email, role);
+
+    if (role === 'TENANT') {
+      navigate('/tenant-dashboard');
+    } else {
+      navigate('/owner-dashboard');
+    }
   }
 
   return (
@@ -25,9 +42,9 @@ function Login() {
           <label>Email</label>
           <input
             type="email"
-            placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
             required
           />
         </div>
@@ -36,11 +53,22 @@ function Login() {
           <label>Password</label>
           <input
             type="password"
-            placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
             required
           />
+        </div>
+
+        <div>
+          <label>Login As</label>
+          <select
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="TENANT">Tenant</option>
+            <option value="OWNER">Property Owner</option>
+          </select>
         </div>
 
         <button type="submit">Login</button>

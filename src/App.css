@@ -202,3 +202,25 @@ button {
 .success {
   color: green;
 }
+
+
+.properties-page {
+  padding: 30px;
+  text-align: center;
+}
+
+.properties-page input,
+.properties-page select {
+  padding: 12px;
+  margin: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.property-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+}
