@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function Register() {
 
@@ -7,15 +8,16 @@ function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState('TENANT');
 
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+
+  const navigate = useNavigate();
 
   function handleRegister(e) {
-    e.preventDefault();
 
+    e.preventDefault();
     setError('');
-    setSuccess('');
 
     if (name.trim() === '') {
       setError('Name is required');
@@ -32,7 +34,15 @@ function Register() {
       return;
     }
 
-    setSuccess('Registration successful!');
+    // Frontend demonstration only
+    console.log({
+      name,
+      email,
+      password,
+      role
+    });
+
+    navigate('/login');
   }
 
   return (
@@ -47,9 +57,9 @@ function Register() {
           <label>Full Name</label>
           <input
             type="text"
-            placeholder="Enter your name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            placeholder="Enter your name"
             required
           />
         </div>
@@ -58,9 +68,9 @@ function Register() {
           <label>Email</label>
           <input
             type="email"
-            placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
             required
           />
         </div>
@@ -69,9 +79,9 @@ function Register() {
           <label>Password</label>
           <input
             type="password"
-            placeholder="Create password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="Create password"
             required
           />
         </div>
@@ -80,18 +90,30 @@ function Register() {
           <label>Confirm Password</label>
           <input
             type="password"
-            placeholder="Confirm password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Confirm password"
             required
           />
         </div>
 
+        <div>
+          <label>Register As</label>
+
+          <select
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="TENANT">Tenant</option>
+            <option value="OWNER">Property Owner</option>
+          </select>
+        </div>
+
         {error && <p className="error">{error}</p>}
 
-        {success && <p className="success">{success}</p>}
-
-        <button type="submit">Register</button>
+        <button type="submit">
+          Register
+        </button>
 
       </form>
 
